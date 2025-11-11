@@ -1,28 +1,12 @@
 import axios from 'axios';
 import * as cheerio from 'cheerio';
+import { Course, RequestParams } from './types/course';
 
 const URL = 'https://sinhvien.huce.edu.vn/SinhVienDangKy/MonHocPhanChoDangKy';
 
 // Thay thế bằng cookie của bạn
 const COOKIE = process.env.COOKIE;
 
-interface RequestParams {
-    IDDotDangKy: number;
-    IDLoaiDangKy: number;
-}
-
-interface Course {
-    id: string;
-    maMh: string;
-    maHocPhanDuocHoc: string[];
-    stt: number;
-    maHocPhan: string;
-    tenMonHoc: string;
-    diemTongKet: number | null;
-    soTinChi: number;
-    batBuoc: boolean;
-    dieuKien: string;
-}
 
 async function crawlData(params: RequestParams): Promise<string> {
     const headers = {
