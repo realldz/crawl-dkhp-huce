@@ -13,6 +13,9 @@
     "prepublish": "npm run build"
   },
   "dependencies": {
+    "@types/cheerio": "^1.0.0",
+    "axios": "^1.13.2",
+    "cheerio": "^1.1.2",
     "tslint": "^5.20.1",
     "typescript": "^5.9.3"
   },
@@ -20,5 +23,8 @@
     "./bin/*",
     "./lib/*"
   ],
-  "typings": "./lib/index.d.ts"
+  "typings": "./lib/index.d.ts",
+  "devDependencies": {
+    "bun-types": "^1.3.2"
+  }
 }
